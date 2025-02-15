@@ -1,0 +1,36 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "csvtool"
+version = "0.2.4"
+description = "Inspect, clean, and convert CSV files from the command line."
+readme = "README.md"
+requires-python = ">=3.9"
+license = { text = "MIT" }
+authors = [{ name = "Leo Da Silva" }]
+keywords = ["csv", "cli", "data-cleaning", "pandas", "data-engineering"]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "License :: OSI Approved :: MIT License",
+    "Topic :: Utilities",
+]
+dependencies = [
+    "pandas>=1.5",
+    "click>=8.0",
+]
+
+[project.optional-dependencies]
+parquet = ["pyarrow>=10.0"]
+dev = ["pytest>=7.0", "ruff>=0.1"]
+
+[project.scripts]
+csvtool = "csvtool.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["csvtool*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
